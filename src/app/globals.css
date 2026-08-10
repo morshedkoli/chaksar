@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  body {
+    background-color: #0b0f0c;
+    color: #f5f5f4;
+    /*
+     * Bengali first. These are shipped with Windows, macOS and most Linux
+     * distributions, so the script renders correctly without downloading a
+     * webfont at build time.
+     */
+    font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Nirmala UI', 'Shonar Bangla',
+      'Bangla MN', 'Kalpurush', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Bengali conjuncts sit taller than Latin, so give lines a little more room. */
+  body {
+    line-height: 1.6;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+ * Idle breeze for the drawn foliage. Each cluster pivots about its own bounding
+ * box, so the sway composes with the SVG transform that places it on its limb.
+ */
+/*
+ * Foliage unfurls on a CSS delay matched to its branch's growth window. Driving
+ * it here rather than from the growth clock keeps a few thousand static twig and
+ * leaf paths out of the per-frame React render.
+ */
+/*
+ * Opacity only, deliberately. Scaling this group would swing twigs off the limb
+ * they attach to and open a visible gap at the joint part way through the
+ * reveal; fading keeps every branch connection seamless at all times.
+ */
+@keyframes foliageUnfurl {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes leafSway {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.foliage-unfurl {
+  animation: foliageUnfurl 760ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.animate-leaf-sway {
+  animation: leafSway 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foliage-unfurl,
+  .animate-leaf-sway,
+  .animate-slide-in-right {
+    animation: none;
+  }
+}
+
+/* Custom Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
 }

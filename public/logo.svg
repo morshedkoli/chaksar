@@ -1,0 +1,13 @@
+<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="দৌলতপাড়া">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#115e59" />
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="43" height="43" rx="13.5" fill="url(#bg)" stroke="#34d399" stroke-opacity="0.35" />
+  <polygon points="9,29 35,29 22,18" fill="#d1fae5" />
+  <polygon points="11,21 33,21 22,11" fill="#d1fae5" />
+  <polygon points="14,14 30,14 22,6" fill="#d1fae5" />
+  <rect x="19.5" y="29" width="5" height="8" rx="1.2" fill="#d1fae5" />
+</svg>
